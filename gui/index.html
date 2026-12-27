@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix calculator</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--page:#f3f5f7;--panel:#fff;--field:#f7f9fa;--ink:#17212b;--soft:#566370;--line:#d5dce2;--accent:#0b6570;--accent-ink:#fff;--tint:#e2f0f1;--bad:#a8321f;--bad-bg:#fbeae6;
+--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--page:#11171c;--panel:#1a2228;--field:#131a1f;--ink:#e8edf0;--soft:#9dabb5;--line:#34414a;--accent:#66c2c9;--accent-ink:#0b2023;--tint:#1c3a3e;--bad:#f2a08f;--bad-bg:#3a211d}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--sans)}
+main{max-width:1080px;margin:0 auto;padding:32px 24px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:24px}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0}
+h2{font-size:16px;font-weight:600;margin:0}
+.status{color:var(--soft);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.ops{display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;margin:0;padding:0}
+.ops label{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 4px;border-left:1px solid var(--line);font-size:14px;color:var(--soft);cursor:pointer}
+.ops label:first-of-type{border-left:0}
+.ops b{font:500 20px/1.3 var(--mono);color:var(--ink)}
+.ops input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.ops label:hover{background:var(--field)}
+.ops label:has(:checked){background:var(--accent);color:var(--accent-ink)}
+.ops label:has(:checked) b{color:inherit}
+.ops label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:-4px;border-radius:8px}
+.work{margin-top:16px;padding:24px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 32px}
+.sign{font:400 32px/1 var(--mono);color:var(--soft)}
+.matrix{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;max-width:100%}
+.head{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px}
+.size{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--soft)}
+.size button{width:28px;height:28px;border:1px solid var(--line);border-radius:4px;background:var(--panel);line-height:1}
+.size button:hover:enabled{border-color:var(--accent)}
+.size button:disabled{opacity:.4;cursor:default}
+.size output{min-width:16px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.brackets{position:relative;padding:8px 16px;max-width:100%}
+.brackets::before,.brackets::after{content:"";position:absolute;top:0;bottom:0;width:8px;border:2px solid var(--ink)}
+.brackets::before{left:0;border-right:0}.brackets::after{right:0;border-left:0}
+.scroll{overflow:auto;max-height:420px;padding:2px}
+.grid{display:grid;gap:8px;width:max-content}
+.grid input{width:72px;height:40px;text-align:center;border:1px solid var(--line);border-radius:4px;background:var(--field);font:16px var(--mono)}
+.grid input:focus{outline:2px solid var(--accent);outline-offset:-1px;background:var(--panel)}
+textarea{width:320px;max-width:100%;height:120px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--field);font:14px/1.5 var(--mono);resize:vertical}
+.link{border:0;background:none;padding:4px;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.exp input{width:120px;height:48px;text-align:center;border:1px solid var(--line);border-radius:4px;background:var(--field);font:20px var(--mono)}
+.go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin-top:24px}
+.primary{min-height:44px;padding:8px 32px;border:0;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.primary:hover{filter:brightness(1.1)}.primary:disabled{opacity:.6;cursor:default}
+.result{margin-top:16px;padding:24px;min-height:168px}
+.result .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;min-height:32px}
+.answer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:8px}
+.name{font:20px var(--mono);color:var(--soft)}
+.out{gap:12px 24px}.out span{min-width:32px;text-align:right;font:18px/1.4 var(--mono)}
+.number{font:600 32px/1.3 var(--mono);overflow-wrap:anywhere;max-width:100%}
+.hint{color:var(--soft);text-align:center;margin:16px auto 0;max-width:56ch}
+.error{background:var(--bad-bg);color:var(--bad);border-radius:6px;padding:12px 16px;max-width:64ch}
+.error p{margin:4px 0 0;color:var(--ink)}
+.error code{display:block;margin-top:8px;font:14px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.talk{margin-top:16px}
+.talk summary{padding:12px 24px;cursor:pointer;font-weight:600}
+.talk div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 24px 24px}
+.talk h3{font-size:14px;font-weight:400;color:var(--soft);margin:0 0 4px}
+pre{margin:0;padding:12px;min-height:72px;max-height:240px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:4px;font:14px/1.5 var(--mono)}
+@media (max-width:720px){main{padding:24px 16px}.ops{grid-template-columns:repeat(4,1fr)}.ops label:nth-of-type(5){border-left:0}.ops label:nth-of-type(n+5){border-top:1px solid var(--line)}.work,.result{padding:16px}.row{flex-direction:column}.talk div{grid-template-columns:minmax(0,1fr)}.grid input{width:60px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Matrix calculator</h1><span class="status" id="status" role="status"></span></header>
+<form id="form">
+<fieldset class="ops panel" id="ops" aria-label="Operation"></fieldset>
+<section class="work panel">
+<div class="row"><div class="matrix" id="A"></div><span class="sign" id="sign" aria-hidden="true"></span><div class="matrix" id="B"></div>
+<div class="matrix exp" id="exp" hidden><label for="power"><h2>Exponent</h2></label><input id="power" value="3" inputmode="numeric" autocomplete="off"></div></div>
+<p class="hint" id="rule"></p>
+<div class="go"><button class="primary" id="go">Calculate</button><button type="button" class="link" id="clear">Clear</button></div>
+</section>
+</form>
+<section class="result panel" aria-live="polite"><div class="top"><h2>Result</h2><span id="tools" hidden><button class="link" id="copy">Copy</button> <button class="link" id="reuse">Use as A</button></span></div><div class="answer" id="answer"></div></section>
+<details class="talk panel" open><summary>What the C++ program received and printed</summary><div><section><h3>Input</h3><pre id="sent"></pre></section><section><h3>Output</h3><pre id="got"></pre></section></div></details>
+</main>
+<script>
+const MAX=8, BUILD='g++ main.cpp Complex.cpp matrix.cpp basic_ops.cpp mul_pow.cpp determinant.cpp inverse_div.cpp -o matrix';
+const OPS=[
+ ['+','+','Add','A + B','Both matrices must have the same size.'],
+ ['-','\u2212','Subtract','A \u2212 B','Both matrices must have the same size.'],
+ ['*','\u00d7','Multiply','A \u00d7 B','A must have as many columns as B has rows.'],
+ ['/','\u00f7','Divide','A \u00f7 B','B must be square, have an inverse, and have as many columns as A.'],
+ ['^','x\u207f','Power','A\u207f','A must be square, and the exponent must be a whole number from 1 up.'],
+ ['T','T','Transpose','A\u1d40','Any size works. Rows become columns.'],
+ ['D','D','Determinant','det(A)','A must be square.'],
+ ['I','I','Inverse','A\u207b\u00b9','A must be square, and its determinant cannot be 0.']];
+const $=id=>document.getElementById(id), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const M={A:{rows:[['1','2'],['3','4']],text:null},B:{rows:[['5','6'],['7','8']],text:null}};
+let op='*', last='', turn=0;
+const cur=()=>OPS.find(o=>o[0]===op), two=()=>'+-*/'.includes(op);
+const toText=r=>'['+r.map(x=>x.map(v=>v.trim()||'0').join(' ')).join(';')+']';
+function parse(t){t=t.trim();if(!/^\[[^\[\]]+\]$/.test(t))return null;const r=t.slice(1,-1).split(';').map(x=>x.trim().split(/\s+/));return r[0][0]&&r.every(x=>x.length===r[0].length&&x[0])?r:null}
+const value=k=>M[k].text!==null?M[k].text.trim().replace(/[\r\n]+/g,' '):toText(M[k].rows);
+function stepper(k,name,n,set){const s=el('span','size');s.append(name+' ');for(const d of[-1,1]){const b=el('button',null,d<0?'\u2212':'+');b.type='button';b.ariaLabel=(d<0?'Fewer ':'More ')+name.toLowerCase()+' in '+k;b.disabled=n+d<1||n+d>MAX;b.onclick=()=>{set(n+d);draw(k);wait();const q=$(k).querySelectorAll('.size button');[...q].find(x=>x.ariaLabel===b.ariaLabel)?.focus()};s.append(b);if(d<0)s.append(el('output',null,n))}return s}
+function draw(k){
+ const m=M[k],box=$(k),head=el('div','head');box.replaceChildren(head);head.append(el('h2',null,'Matrix '+k));
+ const sw=el('button','link',m.text===null?'Edit as text':'Edit as grid');sw.type='button';
+ if(m.text===null){
+  const r=m.rows.length,c=m.rows[0].length;
+  head.append(stepper(k,'Rows',r,n=>{while(m.rows.length<n)m.rows.push(Array(c).fill(''));m.rows.length=n}),stepper(k,'Columns',c,n=>m.rows.forEach(x=>{while(x.length<n)x.push('');x.length=n})));
+  const b=el('div','brackets'),s=el('div','scroll'),g=el('div','grid');g.style.gridTemplateColumns=`repeat(${c},auto)`;
+  m.rows.forEach((row,i)=>row.forEach((v,j)=>{const x=el('input');x.value=v;x.placeholder='0';x.autocomplete='off';x.spellcheck=false;x.ariaLabel=`${k}, row ${i+1}, column ${j+1}`;
+   x.oninput=()=>row[j]=x.value.replace(/\s+/g,'');x.onfocus=()=>x.select();
+   x.onpaste=e=>{const p=parse(e.clipboardData.getData('text'));if(p){e.preventDefault();load(k,p);wait()}};
+   x.onkeydown=e=>{const d={ArrowUp:-c,ArrowDown:c}[e.key]??(e.key==='ArrowLeft'&&x.selectionEnd===0?-1:e.key==='ArrowRight'&&x.selectionStart===x.value.length?1:0);const y=g.children[i*c+j+d];if(d&&y){e.preventDefault();y.focus()}};g.append(x)}));
+  s.append(g);b.append(s);box.append(b);sw.onclick=()=>{m.text=toText(m.rows);draw(k);box.querySelector('textarea').focus()};
+ }else{
+  const t=el('textarea');t.value=m.text;t.spellcheck=false;t.ariaLabel='Matrix '+k+' as text';t.placeholder='[1 2;3 4]';const note=el('span','status');
+  const check=()=>{const p=parse(m.text),big=p&&(p.length>MAX||p[0].length>MAX);sw.disabled=!p||big;sw.hidden=sw.disabled;note.textContent=!p?'Write it like [1 2;3 4]':`${p.length} by ${p[0].length}`+(big?', too large for the grid':'')};
+  t.oninput=()=>{m.text=t.value;check()};check();box.append(t,note);sw.onclick=()=>{m.rows=parse(m.text);m.text=null;draw(k)};
+ }
+ box.append(sw)}
+function load(k,p){if(p.length>MAX||p[0].length>MAX)M[k].text=toText(p);else{M[k].rows=p;M[k].text=null}draw(k)}
+function mode(){$('B').hidden=!two();$('exp').hidden=op!=='^';$('sign').hidden=!two();$('sign').textContent=cur()[1];$('rule').textContent=cur()[4]}
+function wait(){turn++;$('tools').hidden=true;$('answer').replaceChildren(el('p','hint','Press Calculate to see the answer.'));$('sent').textContent=$('got').textContent='';$('go').disabled=false}
+function fail(title,text,code){const b=el('div','error');b.append(el('strong',null,title),el('p',null,text));if(code)b.append(el('code',null,code));$('answer').replaceChildren(b)}
+function show(out){
+ last=out;$('tools').hidden=true;
+ if(out==='ERROR')return fail('ERROR','The program refused this input. '+cur()[4]+' Every value must be a number such as 2, -1.5 or 3+4i.');
+ const n=el('span','name',cur()[3]+' ='),p=parse(out);
+ if(p){const b=el('div','brackets'),s=el('div','scroll'),g=el('div','grid out');g.style.gridTemplateColumns=`repeat(${p[0].length},auto)`;p.flat().forEach(v=>g.append(el('span',null,v)));s.append(g);b.append(s);$('answer').replaceChildren(n,b)}
+ else $('answer').replaceChildren(n,el('span','number',out));
+ $('tools').hidden=false;$('reuse').hidden=!p}
+async function status(){try{const s=await(await fetch('/status')).json();$('status').textContent=s.program?'Calculated by '+s.program:'matrix.exe is not built yet'}catch{$('status').textContent='Server stopped'}}
+$('form').onsubmit=async e=>{e.preventDefault();const id=++turn,lines=[value('A'),op];if(two())lines.push(value('B'));if(op==='^')lines.push($('power').value.trim());
+ const input=lines.join('\n')+'\n';$('sent').textContent=input;$('got').textContent='';$('go').disabled=true;$('tools').hidden=true;
+ try{const r=await(await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input})})).json();if(id!==turn)return;
+  if(r.problem==='missing')fail('The program is not built yet','Run this in the project folder, then press Calculate again.',BUILD);
+  else if(r.problem==='timeout')fail('This took too long','The program did not finish in 15 seconds. Try smaller matrices.');
+  else if(r.problem)fail('The program could not run','Build it again, then press Calculate.',r.detail);
+  else{$('got').textContent=r.output;show(r.output)}
+ }catch{if(id===turn)fail('The server is not running','Start it again from the project folder, then press Calculate.','python gui/server.py')}
+ if(id===turn)$('go').disabled=false;status()};
+$('clear').onclick=()=>{for(const k of'AB'){M[k]={rows:[['',''],['','']],text:null};draw(k)}wait();$('A').querySelector('.grid input').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy failed'}setTimeout(()=>$('copy').textContent='Copy',1500)};
+$('reuse').onclick=()=>{load('A',parse(last));wait();$('A').scrollIntoView({block:'nearest'})};
+OPS.forEach(o=>{const l=el('label'),r=el('input');r.type='radio';r.name='op';r.value=o[0];r.checked=o[0]===op;r.onchange=()=>{op=o[0];mode();wait()};l.append(r,el('b',null,o[1]),el('span',null,o[2]));$('ops').append(l)});
+$('form').addEventListener('input',wait);
+draw('A');draw('B');mode();wait();status();
+</script>
+</body>
+</html>

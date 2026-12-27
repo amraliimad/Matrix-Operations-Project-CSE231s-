@@ -12,12 +12,13 @@ A C++ console program that reads a matrix such as `[1 -2.5;4 5.2]`, then an oper
 
 | Member | Responsible for | Code files | Test file | Extra duty |
 |---|---|---|---|---|
-| 1 | Complex numbers | `Complex.h`, `Complex.cpp` | `test_complex.cpp` | Project folder and `.github/copilot-instructions.md` |
+| 1 | Complex numbers | `Complex.h`, `Complex.cpp` | `test_complex.cpp` |
+
 | 2 | Matrix parsing and printing | `Matrix.h`, `matrix.cpp` | `test_parser.cpp` | Code design diagram |
 | 3 | `+` `-` `T` and validation | `basic_ops.h`, `basic_ops.cpp` | `test_basic_ops.cpp` | `tests/` folder and results table |
 | 4 | `*` `^` | `mul_pow.h`, `mul_pow.cpp` | `test_mul_pow.cpp` | Work distribution table and Copilot testing demo |
 | 5 | `D` | `Determinant.h`, `determinant.cpp` | `test_determinant.cpp` | Video script |
-| 6 | `I` `/` and `main` | `inverse_div.h`, `inverse_div.cpp`, `main.cpp` | `test_inverse_div.cpp` | Final build, video upload, comments screenshot |
+| 6 | `I` `/` and `main` | `inverse_div.h`, `inverse_div.cpp`, `main.cpp` | `test_inverse_div.cpp` 
 
 ## Team Deliverables
 1. Code design diagram
