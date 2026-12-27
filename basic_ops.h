@@ -1,5 +1,5 @@
-#ifndef MATRIX_OPS_H
-#define MATRIX_OPS_H
+#ifndef BASIC_OPS_H
+#define BASIC_OPS_H
 
 #include <string>
 #include "Matrix.h"

@@ -49,12 +49,13 @@ void transpose(Matrix& A, Matrix& out) {
 
 	int r = A.getRows();
 	int c = A.getCols();
-	out.setSize(c, r);							// i for rows and j for coulumns
+	Matrix temp(c, r);							// temp keeps A safe if A and out are the same matrix
 	for (int i = 0; i < r; i++) {
 		for (int j = 0; j < c; j++) {
-			out.set(j, i, A.get(i, j));
+			temp.set(j, i, A.get(i, j));
 		}
 	}
+	out = temp;
 }
 
 bool sameSize(Matrix& A, Matrix& B) {

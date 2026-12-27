@@ -1,13 +1,15 @@
-#include "Matrix.h"
+#include "inverse_div.h"
+#include "mul_pow.h"
+
 bool Matrix::inverse(Matrix& result) {
-    // 1. التأكد إنها square
+    // 1. The matrix must be square
     if (rows != cols || rows <= 0) {
         return false;
     }
 
     int n = rows;
 
-    // 2. نسخ المصفوفة الحالية وعمل identity
+    // 2. Copy this matrix and build an identity matrix
     Matrix a = *this;
     Matrix inv;
     inv.setSize(n, n);
@@ -22,28 +24,40 @@ bool Matrix::inverse(Matrix& result) {
         }
     }
 
-    // الـ loop الرئيسي على الأعمدة
+    // largest value in each original row, used to decide if a pivot is really zero
+    double rowScale[MAX_SIZE];
+    for (int r = 0; r < n; r++) {
+        rowScale[r] = 0;
+        for (int c = 0; c < n; c++) {
+            if (a.data[r][c].abs() > rowScale[r]) rowScale[r] = a.data[r][c].abs();
+        }
+    }
+
+    // Main loop over the columns
     for (int i = 0; i < n; i++) {
 
-        // 3. اختيار الـ pivot (أكبر رقم في العمود)
+        // 3. Choose the pivot (largest value in the column)
         int pivotRow = i;
-        float maxVal = a.data[i][i].abs();
+        double maxVal = a.data[i][i].abs();
 
         for (int r = i + 1; r < n; r++) {
-            float val = a.data[r][i].abs();
+            double val = a.data[r][i].abs();
             if (val > maxVal) {
                 maxVal = val;
                 pivotRow = r;
             }
         }
 
-        // 4. فحص الـ singular
-        if (maxVal < EPS) {
+        // 4. Check if the matrix is singular
+        if (maxVal <= PIVOT_EPS * rowScale[pivotRow]) {
             return false;
         }
 
-        // 5. تبديل الصفين في a و inv
+        // 5. Swap the two rows in a and inv
         if (pivotRow != i) {
+            double tempScale = rowScale[i];
+            rowScale[i] = rowScale[pivotRow];
+            rowScale[pivotRow] = tempScale;
             for (int c = 0; c < n; c++) {
                 Complex tempA = a.data[i][c];
                 a.data[i][c] = a.data[pivotRow][c];
@@ -55,7 +69,7 @@ bool Matrix::inverse(Matrix& result) {
             }
         }
 
-        // 6. قسمة صف الـ pivot عشان الـ pivot يبقى 1
+        // 6. Divide the pivot row so the pivot becomes 1
         Complex pivot = a.data[i][i];
         for (int c = 0; c < n; c++) {
             Complex resA, resInv;
@@ -66,7 +80,7 @@ bool Matrix::inverse(Matrix& result) {
             inv.data[i][c] = resInv;
         }
 
-        // 7. تصفير باقي العمود في كل الصفوف التانية
+        // 7. Make the rest of the column zero in all other rows
         for (int r = 0; r < n; r++) {
             if (r == i) continue;
 
@@ -78,7 +92,16 @@ bool Matrix::inverse(Matrix& result) {
         }
     }
 
-    // 8. تخزين النتيجة
+    // 8. Store the result
     result = inv;
     return true;
+}
+
+// A / B = A * inverse(B)
+bool divide(Matrix& A, Matrix& B, Matrix& result) {
+    Matrix invB;
+    if (!B.inverse(invB)) {
+        return false; // B is not square or has no inverse
+    }
+    return multiply(A, invB, result); // false if sizes do not match
 }

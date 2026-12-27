@@ -14,7 +14,7 @@ bool multiply (Matrix& A, Matrix& B, Matrix& result) {
 
     for (int i = 0; i < A.getRows(); i++) {
         for (int j = 0; j < B.getCols(); j++) {
-            Complex sum(0.0f, 0.0f);
+            Complex sum(0, 0);
             for (int k = 0; k < A.getCols(); k++) {
                 sum = sum.add(A.get(i, k).multiply(B.get(k, j)));
             }
@@ -33,9 +33,16 @@ bool power(Matrix& A, int x, Matrix& result) {
         return false; 
     }
 
+    // Repeated squaring: A^13 = A * A^4 * A^8, so large powers need few multiplications
     Matrix res = A;
-    for (int i = 1; i < x; i++) {
-        multiply(res, A, res);
+    Matrix base = A;
+    int left = x - 1;                    // res already holds A^1
+    while (left > 0) {
+        if (left % 2 == 1) {
+            multiply(res, base, res);
+        }
+        multiply(base, base, base);      // A, A^2, A^4, A^8, ...
+        left = left / 2;
     }
 
     result = res;

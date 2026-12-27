@@ -23,6 +23,17 @@ bool Matrix::parseMatrix(string input, Matrix& m) {
 
     input = input.substr(1, input.length() - 2);
 
+    // getline ignores an empty last row, so check for a trailing ';' here
+    if (input.empty() || input.back() == ';') return false;
+
+    // values must be separated by one space only
+    for (size_t i = 1; i < input.length(); i++) {
+        if (isspace(static_cast<unsigned char>(input[i])) &&
+            isspace(static_cast<unsigned char>(input[i - 1]))) {
+            return false;
+        }
+    }
+
     stringstream rowStream(input);
     string rowStr;
 

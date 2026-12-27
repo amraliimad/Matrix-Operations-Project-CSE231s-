@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include "Matrix.h"
+#include "inverse_div.h"
 using namespace std;
 
 int passed = 0;
@@ -17,7 +18,7 @@ void check(string name, bool condition) {
 }
 
 int main() {
-    Matrix a, invA, result;
+    static Matrix a, invA, result; // static: too large for the stack
 
     // --- 1. Valid Inverse Tests ---
 
@@ -80,8 +81,38 @@ int main() {
     check("Reject non-square 2x3 matrix", !a.inverse(invA));
 
     // Empty matrix
-    Matrix empty;
+    static Matrix empty;
     check("Reject empty matrix", !empty.inverse(invA));
+
+    // Singular with large values: pivot is tiny only compared to its row
+    Matrix::parseMatrix("[10 20 30;40 50 60;70 80 90]", a);
+    check("Reject singular 3x3 with large values", !a.inverse(invA));
+
+    // --- Division Tests: A / B = A * inverse(B) ---
+    static Matrix b;
+
+    Matrix::parseMatrix("[19 22;43 50]", a);
+    Matrix::parseMatrix("[5 6;7 8]", b);
+    check("Divide 2x2 real", divide(a, b, result) && result.toString() == "[1 2;3 4]");
+
+    Matrix::parseMatrix("[2 4]", a);
+    Matrix::parseMatrix("[2 0;0 4]", b);
+    check("Divide 1x2 by 2x2", divide(a, b, result) && result.toString() == "[1 1]");
+
+    Matrix::parseMatrix("[1+i]", a);
+    Matrix::parseMatrix("[i]", b);
+    check("Divide complex", divide(a, b, result) && result.toString() == "[1-i]");
+
+    Matrix::parseMatrix("[1 2;3 4]", a);
+    Matrix::parseMatrix("[1 2;2 4]", b);
+    check("Reject divide by singular matrix", !divide(a, b, result));
+
+    Matrix::parseMatrix("[1 2 3]", a);
+    Matrix::parseMatrix("[1 2;3 4]", b);
+    check("Reject divide with wrong sizes", !divide(a, b, result));
+
+    Matrix::parseMatrix("[1 2 3;4 5 6]", b);
+    check("Reject divide by non-square matrix", !divide(a, b, result));
 
     // --- 3. Visual Output Check ---
     cout << "\nResult: " << passed << " / " << total << " passed." << endl;

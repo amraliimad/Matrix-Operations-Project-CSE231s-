@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1237" width="1300" height="1237"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs><rect width="1300" height="1237" fill="#fff"/>
+<text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" text-anchor="start" fill="#1f2933" font-weight="bold">Matrix Operations: program flow</text>
+<rect x="465.0" y="75" width="190" height="46" rx="23" fill="#dcefdc" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="104" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2933" >Start</text>
+<path d="M560 121 L560 149" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="390.0" y="150" width="340" height="74" rx="6" fill="#d9e8f6" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="180" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Read line 1</text>
+<text x="560" y="202" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >parseMatrix() into A</text>
+<path d="M560 224 L560 251" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M560 252 L710.0 300.0 L560 348 L410.0 300.0z" fill="#fbeecb" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="306.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" >A is valid?</text>
+<path d="M560 348 L560 379" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="570" y="368" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >yes</text>
+<rect x="390.0" y="380" width="340" height="52" rx="6" fill="#d9e8f6" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Read line 2: operator</text>
+<path d="M560 432 L560 459" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M560 460 L710.0 508.0 L560 556 L410.0 508.0z" fill="#fbeecb" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="514.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" >Operator is valid?</text>
+<path d="M560 556 L560 587" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="570" y="576" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >yes</text>
+<path d="M560 588 L710.0 636.0 L560 684 L410.0 636.0z" fill="#fbeecb" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="642.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" >Which operator?</text>
+<path d="M410 636 L200 636 L200 737" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="212" y="626" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="start" fill="#1f2933" >T   D   I</text>
+<path d="M560 684 L560 737" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="570" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" fill="#1f2933" >^</text>
+<path d="M710 636 L910 636 L910 737" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="898" y="626" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="end" fill="#1f2933" >+   -   *   /</text>
+<rect x="60.0" y="738" width="280" height="74" rx="6" fill="#d9e8f6" stroke="#52606d" stroke-width="1.6"/>
+<text x="200" y="768" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >No second</text>
+<text x="200" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >operand</text>
+<rect x="420.0" y="738" width="280" height="74" rx="6" fill="#d9e8f6" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="768" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Read line 3:</text>
+<text x="560" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >positive integer x</text>
+<rect x="770.0" y="738" width="280" height="74" rx="6" fill="#d9e8f6" stroke="#52606d" stroke-width="1.6"/>
+<text x="910" y="768" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Read line 3:</text>
+<text x="910" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >parseMatrix() into B</text>
+<path d="M200 812 L200 846 L560 846" fill="none" stroke="#52606d" stroke-width="1.8" />
+<path d="M910 812 L910 846 L560 846" fill="none" stroke="#52606d" stroke-width="1.8" />
+<path d="M560 812 L560 875" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="925" y="838" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >invalid x or B: ERROR</text>
+<rect x="390.0" y="876" width="340" height="52" rx="6" fill="#d9e8f6" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="906" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Run the operation</text>
+<path d="M560 928 L560 955" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M560 956 L710.0 1004.0 L560 1052 L410.0 1004.0z" fill="#fbeecb" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="1000.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" >Succeeded, and</text>
+<text x="560" y="1020.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1f2933" >result is finite?</text>
+<path d="M560 1052 L560 1083" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="570" y="1072" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >yes</text>
+<rect x="390.0" y="1084" width="340" height="52" rx="6" fill="#dcefdc" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="1114" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Print the result only</text>
+<path d="M560 1136 L560 1163" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="465.0" y="1164" width="190" height="46" rx="23" fill="#dcefdc" stroke="#52606d" stroke-width="1.6"/>
+<text x="560" y="1193" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2933" >End</text>
+<rect x="1105" y="1084" width="170" height="52" rx="6" fill="#f7d9d6" stroke="#52606d" stroke-width="1.6"/>
+<text x="1190" y="1116" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1f2933" >Print ERROR</text>
+<path d="M710 300 L1190 300" fill="none" stroke="#52606d" stroke-width="1.8" />
+<text x="720" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >no</text>
+<path d="M710 508 L1190 508" fill="none" stroke="#52606d" stroke-width="1.8" />
+<text x="720" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >no</text>
+<path d="M710 1004 L1190 1004" fill="none" stroke="#52606d" stroke-width="1.8" />
+<text x="720" y="996" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" fill="#1f2933" >no</text>
+<path d="M1190 300 L1190 1083" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1190 1136 L1190 1187 L656 1187" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#a)"/></svg>

@@ -18,21 +18,29 @@ bool determinant(Matrix A, Complex& result) {
             a[i][j] = A.get(i, j);
         }
     }
+    // largest value in each original row, used to decide if a pivot is really zero
+    double rowScale[MAX_SIZE];
+    for (int i = 0; i < n; i++) {
+        rowScale[i] = 0;
+        for (int j = 0; j < n; j++) {
+            if (a[i][j].abs() > rowScale[i]) rowScale[i] = a[i][j].abs();
+        }
+    }
     int sign = 1;
-    Complex det(1.0f, 0.0f);
+    Complex det(1, 0);
     for (int col = 0; col < n; col++) {
         int pivotRow = col;
-        float maxMag = a[col][col].abs();
+        double maxMag = a[col][col].abs();
 
         for (int row = col + 1; row < n; row++) {
-            float mag = a[row][col].abs();
+            double mag = a[row][col].abs();
             if (mag > maxMag) {
                 maxMag = mag;
                 pivotRow = row;
             }
         }
-        if (maxMag < EPS) {
-            result = Complex(0.0f, 0.0f);
+        if (maxMag <= PIVOT_EPS * rowScale[pivotRow]) {
+            result = Complex(0, 0);
             return true;
         }
         if (pivotRow != col) {
@@ -41,12 +49,15 @@ bool determinant(Matrix A, Complex& result) {
                 a[col][k] = a[pivotRow][k];
                 a[pivotRow][k] = temp;
             }
+            double tempScale = rowScale[col];
+            rowScale[col] = rowScale[pivotRow];
+            rowScale[pivotRow] = tempScale;
             sign = -sign;
         }
         for (int row = col + 1; row < n; row++) {
             Complex factor;
             a[row][col].divide(a[col][col], factor);
-            a[row][col] = Complex(0.0f, 0.0f);
+            a[row][col] = Complex(0, 0);
 
             for (int k = col + 1; k < n; k++) {
                 a[row][k] = a[row][k].subtract(factor.multiply(a[col][k]));
@@ -54,12 +65,12 @@ bool determinant(Matrix A, Complex& result) {
         }
         det = det.multiply(a[col][col]);
     }
-    float re = (sign == -1) ? -det.getReal() : det.getReal();
-    float im = (sign == -1) ? -det.getImag() : det.getImag();
+    double re = (sign == -1) ? -det.getReal() : det.getReal();
+    double im = (sign == -1) ? -det.getImag() : det.getImag();
     if (fabs(re) < EPS)
-     re = 0.0f;
+        re = 0;
     if (fabs(im) < EPS)
-        im = 0.0f;
+        im = 0;
     result = Complex(re, im);
     return true;
 }
