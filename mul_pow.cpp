@@ -1,5 +1,5 @@
-#include "mul-pow.h"
-#include "matrix_ops.h"
+#include "mul_pow.h"
+#include "basic_ops.h"
 #include "Complex.h"
 #include "Matrix.h"
 

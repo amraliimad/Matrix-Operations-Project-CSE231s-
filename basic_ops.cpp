@@ -1,6 +1,6 @@
 #include <iostream>
 #include "Matrix.h"
-#include "matrix_ops.h"
+#include "basic_ops.h"
 using namespace std;
 
 bool isValidOperator(const string& op) {

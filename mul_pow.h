@@ -3,7 +3,7 @@
 
 #include "Matrix.h"
 #include "Complex.h"
-#include "matrix_ops.h"
+#include "basic_ops.h"
 
 bool multiply(Matrix& A, Matrix& B, Matrix& result);
 bool power(Matrix& A, int x, Matrix& result);
