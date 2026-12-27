@@ -29,7 +29,6 @@ A C++ console program that reads a matrix such as `[1 -2.5;4 5.2]`, then an oper
 
 ## Important Rules
 - Each member writes their own code and must be able to explain the whole program.
-- The project document allows only GitHub Copilot as the AI tool, and no complete functions from it.
 
 ## Build Command
 ```
