@@ -6,7 +6,7 @@
 #include <iomanip>
 using namespace std;
 
-Complex::Complex(float r, float i) {
+Complex::Complex(double r, double i) {
     real = r;
     imag = i;
 }
@@ -16,11 +16,11 @@ Complex::Complex() {
     imag = 0;
 }
 
-float Complex::getReal() {
+double Complex::getReal() {
     return real;
 }
 
-float Complex::getImag() {
+double Complex::getImag() {
     return imag;
 }
 
@@ -36,19 +36,19 @@ Complex Complex::subtract(Complex other) {
 
 // Multiplication using this rule (a + bi)(c + di) = (ac - bd) + (ad + bc)i
 Complex Complex::multiply(Complex other) {
-    float r = (real * other.real) - (imag * other.imag);
-    float i = (real * other.imag) + (imag * other.real);
+    double r = (real * other.real) - (imag * other.imag);
+    double i = (real * other.imag) + (imag * other.real);
     return Complex(r, i);
 }
 
 // Division using this rule (a+bi)/(c+di) = (ac+bd)/(cc+dd) + i(bc-ad)/(cc+dd)
 bool Complex::divide(Complex other, Complex& result) {
-    float denom = (other.real * other.real) + (other.imag * other.imag);
-    if (denom < EPS * EPS) {  // EPS*EPS because if denom is too small but not 0 it may be considered as 0
+    double denom = (other.real * other.real) + (other.imag * other.imag);
+    if (denom == 0) {  // only a real zero is refused, a very small divisor is still valid
         return false; // division by zero
     }
-    float r = ((real * other.real) + (imag * other.imag)) / denom;
-    float i = ((imag * other.real) - (real * other.imag)) / denom;
+    double r = ((real * other.real) + (imag * other.imag)) / denom;
+    double i = ((imag * other.real) - (real * other.imag)) / denom;
     result = Complex(r, i);
     return true;
 }
@@ -58,7 +58,7 @@ complex ans; a.divide(b, ans); to avoid divsion by 0 you can check the bool retu
 */
 
 // Absolute value of complex no.
-float Complex::abs() {
+double Complex::abs() {
     return sqrt((real * real) + (imag * imag));
 }
 
@@ -72,18 +72,22 @@ bool Complex::equals(Complex other) {
     return (fabs(real - other.real) < EPS) && (fabs(imag - other.imag) < EPS);
 }
 // function to check if part before 'i' (if i exists) is a valid real number 
-bool isValidNumber(string s, float& val) {
+bool isValidNumber(string s, double& val) {
     if (s.empty() || s.find(' ') != string::npos) {
         return false;
     }
+    // allow only number characters, so "nan", "inf" and "0x10" are rejected
+    if (s.find_first_not_of("0123456789.+-eE") != string::npos) {
+        return false;
+    }
     char* end = NULL;  //pointer to store address of first character strtod stopped reading and converting at
-    val = (float)strtod(s.c_str(), &end);  //strtod converts c-style string to double, c_str converts string to c-style string
-    return (*end == '\0'); //any c-style string ends with '\0'
+    val = strtod(s.c_str(), &end);  //strtod converts c-style string to double, c_str converts string to c-style string
+    return (*end == '\0') && isfinite(val); //any c-style string ends with '\0'
 
 }
 
-// functon that converts a float number to a string and rounds it to 4 decimals, removes extra zeros, and changes -0 to 0
-string formatFloat(float v) {
+// functon that converts a double number to a string and rounds it to 4 decimals, removes extra zeros, and changes -0 to 0
+string formatFloat(double v) {
     if (fabs(v) < EPS) {
         return "0";
     }
@@ -111,7 +115,7 @@ bool Complex::parse(string token, Complex& out) {
 
     // If no i then it must be a valid real number
     if (token.find('i') == string::npos) {
-        float r;
+        double r;
         if (!isValidNumber(token, r)) {
             return false;
         }
@@ -138,15 +142,16 @@ bool Complex::parse(string token, Complex& out) {
 
     // Look for a '+' or '-' that separates real and imaginary parts (it should skip index 0 since it can just be sign of real part
     int splitPos = -1;
-    for (int i = 1; i < body.length(); i++) {
-        if (body[i] == '+' || body[i] == '-') {
+    for (int i = 1; i < (int)body.length(); i++) {
+        bool isExponentSign = (body[i - 1] == 'e' || body[i - 1] == 'E'); // like 1e-3
+        if ((body[i] == '+' || body[i] == '-') && !isExponentSign) {
             splitPos = i; //remember index of seperating sign
         }
     }
 
     // No split sign so only imaginary like "4i" or "-4i"
     if (splitPos == -1) {
-        float im;
+        double im;
         if (!isValidNumber(body, im)) {
             return false;
         }
@@ -158,7 +163,7 @@ bool Complex::parse(string token, Complex& out) {
     string realPart = body.substr(0, splitPos);
     string imagPart = body.substr(splitPos);
 
-    float r, im;
+    double r, im;
     if (!isValidNumber(realPart, r)) {
         return false;
     }
@@ -178,25 +183,26 @@ bool Complex::parse(string token, Complex& out) {
 
 // Formats Complex into clean text with no extra spaces
 string Complex::toString() {
-    bool realZero = fabs(real) < EPS;
-    bool imagZero = fabs(imag) < EPS;
+    // compare the rounded text, so 0.00001 counts as zero like it prints
+    bool realZero = formatFloat(real) == "0";
+    bool imagZero = formatFloat(imag) == "0";
 
     if (imagZero) {
         return formatFloat(real);
     }
     if (realZero) {
-        if (fabs(imag - 1) < EPS) return "i";
-        if (fabs(imag + 1) < EPS) return "-i";
+        if (formatFloat(imag) == "1") return "i";
+        if (formatFloat(imag) == "-1") return "-i";
         return formatFloat(imag) + "i";
     }
 
     string res = formatFloat(real);
     if (imag > 0) {
-        if (fabs(imag - 1) < EPS) res += "+i";
+        if (formatFloat(imag) == "1") res += "+i";
         else res += "+" + formatFloat(imag) + "i";
     }
     else {
-        if (fabs(imag + 1) < EPS) res += "-i";
+        if (formatFloat(imag) == "-1") res += "-i";
         else res += formatFloat(imag) + "i"; // '-' is already inside formatFloat
     }
     return res;

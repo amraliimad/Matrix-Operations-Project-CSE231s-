@@ -21,7 +21,6 @@ void checkDet(string name, Matrix A, bool expectOk, Complex expected) {
         }
         return;
     }
-
     if (ok && actual.equals(expected)) {
         cout << "PASS (Expected: " << expected.toString()
              << ", Got: " << actual.toString() << ")" << endl;

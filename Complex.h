@@ -4,25 +4,26 @@
 #include <string>
 using namespace std;
 
-const float EPS = 1e-6f;
+const double EPS = 1e-6;
+const double PIVOT_EPS = 1e-10; // a pivot this small compared to its row counts as zero
 
 class Complex {
 private:
-    float real;
-    float imag;
+    double real;
+    double imag;
 
 public:
-    Complex(float r, float i);
+    Complex(double r, double i);
     Complex();
-    float getReal();
-    float getImag();
+    double getReal();
+    double getImag();
 
     Complex add(Complex other);
     Complex subtract(Complex other);
     Complex multiply(Complex other);
     bool divide(Complex other, Complex& result);
 
-    float abs();
+    double abs();
     bool isZero();
     bool equals(Complex other);
 
